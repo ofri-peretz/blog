@@ -52,3 +52,16 @@ up as a number before it shows up as a closed PR.
 - Resolving conflicts automatically.
 - Opening new outreach PRs; the pipeline that finds candidates is its own intent.
 - Nudging maintainers. Their move is theirs.
+
+## Outcome (read 2026-11-29)
+
+Shipped in code, targets unmeasured. What the repos show:
+
+- `/api/prs/update` exists, and the customers page has an "update branch" button per row
+  (`apps/engage/src/app/customers/page.tsx`). `npx tsx src/lib/prs-update.selfcheck.ts`
+  passes.
+- `store.ts` holds the weekly outreach row.
+- Not found: sequence step 5. `engage-status --week` in agents prints no outreach row.
+
+The PR counts and days in "our move" read GitHub through the running app, so they are
+_unmeasured_ from the repository.

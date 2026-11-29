@@ -95,3 +95,19 @@ rates, except where the denominator is above 100.
   They answer different questions and are not the leak.
 - Moving the app off the laptop.
 - The terminal reviewer `engage-review.ts` stays as the offline fallback.
+
+## Outcome (read 2026-11-29)
+
+Shipped in code, targets unmeasured. What the repos show:
+
+- `.claude/launch.json` has the engage config.
+- `todayCST()` in `lib/footprint.ts` uses `America/Chicago`, and the `opened` state and
+  `sent_text` are in `lib/footprint.ts` and `/api/act`.
+  `npx tsx --conditions=react-server src/lib/footprint.selfcheck.ts` passes.
+- In agents, `engage-digest.ts` counts `reminded`, `opened` and `expired`, and
+  `engage-reconcile.ts` runs hourly from `engage-run.sh auto`. `engage-hub.ts` is gone. Their
+  selfchecks were not run here, because agents' footprint dependencies are not installed in
+  this checkout.
+
+Every signal in the table reads the app, `engage.db` or dev.to on the Mac, so all of them are
+_unmeasured_ from the repository.

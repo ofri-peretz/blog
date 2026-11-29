@@ -59,3 +59,19 @@ show it. The other 8 have no source time at all.
 - Adding source times to routes that have none by guessing from file mtimes.
 - Changing stall budgets again; measuring first.
 - Any change to the design system itself.
+
+## Outcome (read 2026-11-29)
+
+Shipped in code, targets unmeasured. What the repos show:
+
+- The `Refresh` header takes a `source` (`apps/engage/src/components/panels.tsx`), and
+  `/api/insights` and `/api/sources` return `asOf`. `npx tsx src/lib/ago.selfcheck.ts`
+  passes.
+- `engage-inbox-notify.ts --ping` (agents `footprint/scripts`) follows the stylesheet and asserts
+  the harbor token, and `--heal` kickstarts the keepalive.
+- Not found: sequence steps 4 and 5. `engage-run.sh` has no hourly `--ping --heal` call, and
+  `engage-status --week` prints no heal count. So the served page is checked when someone runs
+  `--ping`, not hourly by construction.
+
+The four signals in the table read the running app and its logs on the Mac, so they are
+_unmeasured_ from the repository.

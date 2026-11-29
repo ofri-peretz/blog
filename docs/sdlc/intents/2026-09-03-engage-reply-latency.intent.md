@@ -51,3 +51,16 @@ fires on it. "Waiting" means what dev.to says is waiting.
 - Drafting replies differently. The drafter is fine; the delay is human.
 - Auto-posting replies.
 - Notifying more than once a day.
+
+## Outcome (read 2026-11-29)
+
+Shipped in code, targets unmeasured. What the repos show:
+
+- `lib/inbox.ts` records answered threads with our reply's time, and
+  `npx tsx --conditions=react-server src/lib/inbox.selfcheck.ts` passes.
+- `/api/standing` returns `reply_latency_h`, and `/api/threads` returns `oldestWaitingDays`.
+- Not found: sequence step 4. The banner in `engage-inbox-notify.ts` says "N replies waiting",
+  without the oldest age.
+
+The median latency, the waiting counts and the share of answered threads with a timestamp read
+dev.to and the app's database, so they are _unmeasured_ from the repository.

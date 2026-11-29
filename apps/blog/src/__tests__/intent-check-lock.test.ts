@@ -11,6 +11,7 @@
  *
  * Decision: burgee .sdlc/decisions/D-20261129-provedone-intent-profiles.md.
  */
+import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -41,5 +42,13 @@ describe("every intent is checked in CI", () => {
     const strays = readdirSync(INTENTS, { withFileTypes: true }).filter((e) => !(e.isFile() && /\.(intent|plan)\.md$/.test(e.name)));
     expect(strays.map((e) => e.name)).toEqual([]);
     expect(readdirSync(INTENTS).filter((name) => name.endsWith(".intent.md")).length).toBeGreaterThan(0);
+  });
+
+  it("records what happened in every shipped intent, so none ships on its word alone", () => {
+    const bin = path.join(ROOT, "node_modules/.bin/provedone");
+    const out = execFileSync(bin, [...COMMAND.split(" ").slice(1), "--json"], { cwd: ROOT, encoding: "utf-8" });
+    const report = JSON.parse(out) as { data: { intents: number; noEvidence: string[] } };
+    expect(report.data.intents).toBeGreaterThan(0);
+    expect(report.data.noEvidence).toEqual([]);
   });
 });
