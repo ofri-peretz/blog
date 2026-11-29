@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 The canonical, public home of the blog (`agents/apps/blog/` is a legacy copy). Lifecycle:
-[sdlc/README.md](./sdlc/README.md). Everything else is a check whose message names the fix.
+[sdlc/README.md](./sdlc/README.md). Map and commands: [AGENTS.md](./AGENTS.md). Everything else is a check whose message names the fix.
 
 - **Nothing publishes below 9.5 on all five review lenses.** Rewrite or pick another article;
   never argue the score down. (judgment: the lock checks the block exists, not that scores are
