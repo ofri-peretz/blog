@@ -122,6 +122,7 @@ jobs:
           # its default.
           TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || (github.event_name == 'workflow_dispatch' && 'origin/main') || '' }}
       - run: npm run lint:guidance
+      - run: npm run intent:check
 
   oxlint:
     runs-on: ubuntu-latest
