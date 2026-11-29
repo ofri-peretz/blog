@@ -66,3 +66,16 @@ Read on 2026-09-03 while executing the two previous intents.
 - Resolving or committing the chore branch's work.
 - Moving `publish-next`, adopters or social-watcher jobs (own intent, after audit).
 - Deleting the untracked legacy hub file; decommissioning means nothing runs it.
+
+## Outcome (read 2026-11-29)
+
+Shipped in code, targets unmeasured. What the repos show:
+
+- In agents, `_engage-lib.ts` exports `FOOTPRINT_ROOT`, and `engage-run.sh` sets and exports
+  it. `npx tsx scripts/_engage-paths.selfcheck.ts` passes, with 18 scripts audited.
+- `launchd/com.ofri.engage.plist` runs `agents-main/footprint/scripts/engage-run.sh` with
+  `FOOTPRINT_ROOT` pointing at the live data.
+- `engage-hub.ts` is no longer in agents.
+
+Whether the Mac's loop runs from a clean `main` worktree, and which processes bind :7777, is
+_unmeasured_ from the repository.

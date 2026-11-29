@@ -59,3 +59,14 @@ Measured 2026-09-03 against the dev.to API, every article, every comment tree:
 - Changing what gets written. That is the article pipeline's job, informed by this number.
 - Counting our own replies as yield.
 - Anything with views or reactions as the outcome.
+
+## Outcome (read 2026-11-29)
+
+Shipped in code, targets unmeasured. What the repos show:
+
+- `lib/yield.ts` and `/api/yield` exist, `store.ts` holds the yield row, and
+  `series-yield.ts` reads it. `npx tsx src/lib/yield.selfcheck.ts` passes.
+- The daily check calls `/api/yield` (`engage-inbox-notify.ts` in agents).
+
+The mean yield, the share of articles with a comment and the reviewer correlation read dev.to,
+so they are _unmeasured_ from the repository.

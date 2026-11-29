@@ -71,3 +71,14 @@ unlocks and nothing in the stack reads today.
 - Storing page-view events per reader; dev.to does not expose them.
 - Any write to dev.to.
 - Replacing the standing crawl; it feeds the ledger, it is not replaced by it.
+
+## Outcome (read 2026-11-29)
+
+Shipped in code, targets unmeasured. What the repos show:
+
+- The `devto_warehouse` migrations are in agents (`supabase/migrations/20260903233614_devto_warehouse.sql`
+  and `..._read.sql`).
+- `/api/profile` reads the warehouse views (`apps/engage/src/app/api/profile/route.ts`).
+
+The row counts and the "followers who read" figure live in Supabase, so they are _unmeasured_
+from the repository.
