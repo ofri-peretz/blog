@@ -46,7 +46,7 @@ describe("every intent is checked in CI", () => {
 
   it("records what happened in every shipped intent, so none ships on its word alone", () => {
     const bin = path.join(ROOT, "node_modules/.bin/provedone");
-    const out = execFileSync(bin, [...COMMAND.split(" ").slice(1), "--json"], { cwd: ROOT, encoding: "utf-8" });
+    const out = execFileSync(bin, [...COMMAND.split(" ").slice(1), "--json"], { cwd: ROOT, encoding: "utf-8", timeout: 60_000 });
     const report = JSON.parse(out) as { data: { intents: number; noEvidence: string[] } };
     expect(report.data.intents).toBeGreaterThan(0);
     expect(report.data.noEvidence).toEqual([]);
