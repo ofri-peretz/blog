@@ -25,6 +25,7 @@
     "sdlc:reception": "node scripts/sdlc/reception-band.mjs",
     "sdlc:detect": "node scripts/sdlc/detect.mjs",
     "sdlc:new": "node scripts/sdlc/new.mjs",
+    "intent:check": "provedone intent check --dir docs/sdlc/intents --profile frontmatter",
     "prepare": "[ -d .git ] && lefthook install || true",
     "hook:staged": "sh scripts/hook-staged.sh",
     "hook:test-integrity": "npx truepass diff --base origin/main",
@@ -41,7 +42,7 @@
     "eslint-plugin-conventions": "7.1.0",
     "lefthook": "2.2.2",
     "prettier": "^3.5.3",
-    "provedone": "1.0.0",
+    "provedone": "1.2.0",
     "triggerlist": "1.0.0",
     "truepass": "1.0.0",
     "turbo": "^2.5.0"
