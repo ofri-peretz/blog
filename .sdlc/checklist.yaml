@@ -16,6 +16,7 @@ gates:
   - apps/blog/src/__tests__/*lock.test.tsx
   - .github/workflows/claude-code-review.yml
   - .github/workflows/hooks.yml
+  - .github/workflows/triggerlist-protect.yml
 
 items:
   - id: frozen-identifiers
