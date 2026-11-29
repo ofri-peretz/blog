@@ -34,3 +34,5 @@ coverage/
 .env*.local
 # MCP server indexes, rebuilt per session by .claude/hooks (hookset)
 .codegraph/
+
+.oxmutate/
