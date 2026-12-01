@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-11-06T17:08:23.514Z",
+  "generatedAt": "2026-11-25T03:57:03.983Z",
   "repo": "shadcn-ui",
   "versions": {
     "eslint": "v9.39.4",
     "oxlint": "1.63.0",
-    "node": "v24.22.2"
+    "node": "v24.22.3"
   },
   "rows": [
     {
       "key": "ours",
       "label": "Interlace (ESLint)",
-      "coldMs": 1767.5378789999995,
-      "warmMs": 937.4980290000021
+      "coldMs": 2207.0108280000004,
+      "warmMs": 1051.046758999997
     },
     {
       "key": "competitor",
       "label": "Community plugins (ESLint)",
-      "coldMs": 3330.149354000001,
-      "warmMs": 1034.0033970000004
+      "coldMs": 3856.079058999996,
+      "warmMs": 1164.7771120000107
     },
     {
       "key": "oxlintNative",
       "label": "oxlint (native)",
-      "coldMs": 1054.1934469999978,
-      "warmMs": 1064.6128279999975
+      "coldMs": 1209.9229849999974,
+      "warmMs": 1222.7458850000112
     }
   ]
 }
