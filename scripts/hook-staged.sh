@@ -12,7 +12,8 @@ for app in blog engage; do
   # shellcheck disable=SC2086 # one word per path is the point
   (cd "apps/$app" && npx --no -- eslint --no-warn-ignored --max-warnings 0 $files)
   if [ -f "apps/$app/.oxlintrc.json" ]; then
+    # A staged file oxlint ignores (the synced .interlace/ tree) is nothing to lint, not an error.
     # shellcheck disable=SC2086
-    (cd "apps/$app" && npx --no -- oxlint -c .oxlintrc.json $files)
+    (cd "apps/$app" && npx --no -- oxlint -c .oxlintrc.json --no-error-on-unmatched-pattern $files)
   fi
 done
