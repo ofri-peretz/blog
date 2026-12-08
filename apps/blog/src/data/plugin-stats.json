@@ -1,81 +1,81 @@
 {
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-07",
   "plugins": {
     "eslint-plugin-secure-coding": {
-      "version": "6.5.10",
-      "weeklyDownloads": 15680
+      "version": "6.5.14",
+      "weeklyDownloads": 7118
     },
     "eslint-plugin-browser-security": {
-      "version": "3.1.8",
-      "weeklyDownloads": 12042
+      "version": "3.1.9",
+      "weeklyDownloads": 5833
     },
     "eslint-plugin-node-security": {
-      "version": "6.4.0",
-      "weeklyDownloads": 17343
+      "version": "6.4.2",
+      "weeklyDownloads": 17545
     },
     "eslint-plugin-jwt": {
       "version": "2.2.14",
-      "weeklyDownloads": 370
+      "weeklyDownloads": 162
     },
     "eslint-plugin-express-security": {
       "version": "4.4.6",
-      "weeklyDownloads": 5184
+      "weeklyDownloads": 3349
     },
     "eslint-plugin-lambda-security": {
       "version": "3.0.10",
-      "weeklyDownloads": 3500
+      "weeklyDownloads": 1231
     },
     "eslint-plugin-mongodb-security": {
       "version": "10.1.5",
-      "weeklyDownloads": 3465
+      "weeklyDownloads": 1179
     },
     "eslint-plugin-nestjs-security": {
-      "version": "4.3.7",
-      "weeklyDownloads": 4488
+      "version": "4.5.0",
+      "weeklyDownloads": 3130
     },
     "eslint-plugin-vercel-ai-security": {
       "version": "3.0.7",
-      "weeklyDownloads": 3506
+      "weeklyDownloads": 2417
     },
     "eslint-plugin-pg": {
       "version": "1.4.14",
-      "weeklyDownloads": 45
+      "weeklyDownloads": 96
     },
     "eslint-plugin-maintainability": {
-      "version": "4.0.8",
-      "weeklyDownloads": 4744
+      "version": "4.2.0",
+      "weeklyDownloads": 2109
     },
     "eslint-plugin-reliability": {
-      "version": "5.1.1",
-      "weeklyDownloads": 4251
+      "version": "5.4.0",
+      "weeklyDownloads": 1060
     },
     "eslint-plugin-modernization": {
       "version": "4.0.6",
-      "weeklyDownloads": 3087
+      "weeklyDownloads": 810
     },
     "eslint-plugin-conventions": {
-      "version": "7.3.0",
-      "weeklyDownloads": 4504
+      "version": "7.4.0",
+      "weeklyDownloads": 1215
     },
     "eslint-plugin-modularity": {
       "version": "3.0.5",
-      "weeklyDownloads": 3076
+      "weeklyDownloads": 913
     },
     "eslint-plugin-operability": {
       "version": "5.0.8",
-      "weeklyDownloads": 3470
+      "weeklyDownloads": 1055
     },
     "eslint-plugin-react-a11y": {
       "version": "3.2.1",
-      "weeklyDownloads": 5800
+      "weeklyDownloads": 2738
     },
     "eslint-plugin-react-features": {
-      "version": "2.4.7",
-      "weeklyDownloads": 5421
+      "version": "2.4.8",
+      "weeklyDownloads": 2026
     },
     "eslint-plugin-import-next": {
-      "version": "4.2.3",
-      "weeklyDownloads": 8794
+      "version": "4.2.4",
+      "weeklyDownloads": 6041
     }
   }
 }
