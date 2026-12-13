@@ -30,7 +30,14 @@ permissions:
 jobs:
   review:
     # Skip draft PRs -- review once a PR is opened or marked ready for review.
-    if: github.event.pull_request.draft == false
+    # Also skip PRs opened by a bot. `claude-code-action` refuses non-human
+    # actors ("Workflow initiated by non-human actor: github-actions (type:
+    # Bot)") and exits 1, so on the weekly refresh PRs this job does not decline
+    # to review -- it fails (#392). Those PRs are regenerated data, not code a
+    # reviewer can find anything in; eslint skips them the same way.
+    if: >-
+      github.event.pull_request.draft == false
+      && github.event.pull_request.user.type != 'Bot'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
