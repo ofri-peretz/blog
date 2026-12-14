@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "description": "ofriperetz.dev — blog + scorecard. A shadcn Next.js app powered by the Interlace design-system registry.",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "workspaces": [
     "apps/*"
   ],
