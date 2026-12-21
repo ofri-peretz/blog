@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Run the blog locally and read the changed page at 390px and desktop, before committing.
+description: Run the blog locally and read the changed page at 390px and desktop, before committing. Use before committing a change to apps/blog.
 ---
 
 # Verify a change by running it
