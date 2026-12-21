@@ -1,6 +1,6 @@
 ---
 name: write-an-article
-description: Frontmatter, framing, titles, numbers and components for an article under apps/blog.
+description: Frontmatter, framing, titles, numbers and components for an article under apps/blog. Use when writing or editing an article.
 ---
 
 # Writing an article
