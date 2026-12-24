@@ -23,18 +23,12 @@ env:
   SITE_URL: https://ofriperetz.dev
   VERCEL_CLI_VERSION: 54.20.1
 
+# checks and upload run side by side. The upload is not aliased to any domain, so
+# nothing is live until promote, and promote needs both.
 jobs:
-  deploy:
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    environment:
-      name: production
-      url: https://ofriperetz.dev  # must be a literal; env is not available here
-    env:
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-
+    timeout-minutes: 10
     steps:
       # ── Setup ────────────────────────────────────────────────────────────
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,12 +56,51 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund --include=optional
 
-      # ── Gates: nothing ships unless these pass ───────────────────────────
+      # ── Gates: promote needs this job  ───────────────────────────
       - name: Test
         run: npm run test
 
       - name: Lint
         run: npm run lint
+
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://ofriperetz.dev  # must be a literal; env is not available here
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      # ── Setup ────────────────────────────────────────────────────────────
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          # v7 auto-caches when package.json declares a packageManager, then
+          # hard-fails on the missing lockfile this repo deliberately does not
+          # commit. The Restore npm cache step below covers ~/.npm instead,
+          # keyed on manifests rather than a lockfile.
+          package-manager-cache: false
+
+      # The lockfile is intentionally uncommitted (exact versions come from
+      # .npmrc) so linux never inherits darwin native bindings — which rules
+      # out setup-node's lockfile-keyed cache, but not caching the npm
+      # download dir. Keyed on the manifests that decide what gets installed.
+      - name: Restore npm cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package.json', 'apps/*/package.json', '.npmrc') }}
+          restore-keys: npm-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --include=optional
 
       # ── Build ────────────────────────────────────────────────────────────
       # Only `vercel build` runs: it produces .vercel/output AND fails on the
@@ -106,6 +139,21 @@ jobs:
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "deployed: $url"
 
+  promote:
+    needs: [checks, upload]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://ofriperetz.dev  # must be a literal; env is not available here
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Install Vercel CLI
+        run: npm i -g vercel@${{ env.VERCEL_CLI_VERSION }}
+
       # The apex has a promotion pin that has silently swallowed promotes
       # before (see incident-ledger.md). `alias set` is a different API path,
       # so try it when promote does not take.
@@ -115,7 +163,7 @@ jobs:
           # Via env, never inlined into the script: `${{ }}` is substituted as
           # text before bash parses the line, so a value containing a quote
           # would break out of it (CWE-78).
-          URL: ${{ steps.deploy.outputs.url }}
+          URL: ${{ needs.upload.outputs.url }}
         run: |
           set -euo pipefail
           # --no-wait means the deployment may still be building. Poll for
@@ -150,7 +198,7 @@ jobs:
           fi
 
           vercel promote "$URL" --yes --token="$VERCEL_TOKEN" \
-            || vercel alias set "$URL" "$APEX" --token="$VERCEL_TOKEN" \
+            || vercel alias set "$URL" "$APEX" --scope="$VERCEL_ORG_ID" --token="$VERCEL_TOKEN" \
             || echo "promote and alias both failed — the verify step decides"
 
       # A green promote has historically meant nothing: deployments reached
@@ -166,7 +214,7 @@ jobs:
       - name: Verify apex serves this build
         timeout-minutes: 2
         env:
-          URL: ${{ steps.deploy.outputs.url }}
+          URL: ${{ needs.upload.outputs.url }}
         run: |
           set -euo pipefail
           host="${URL%/}"; host="${host##*/}"
@@ -194,6 +242,36 @@ jobs:
           echo "::error::dashboard (Project -> Deployments), then re-run."
           exit 1
 
+  audit:
+    needs: promote
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          # v7 auto-caches when package.json declares a packageManager, then
+          # hard-fails on the missing lockfile this repo deliberately does not
+          # commit. The Restore npm cache step below covers ~/.npm instead,
+          # keyed on manifests rather than a lockfile.
+          package-manager-cache: false
+
+      # The lockfile is intentionally uncommitted (exact versions come from
+      # .npmrc) so linux never inherits darwin native bindings — which rules
+      # out setup-node's lockfile-keyed cache, but not caching the npm
+      # download dir. Keyed on the manifests that decide what gets installed.
+      - name: Restore npm cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package.json', 'apps/*/package.json', '.npmrc') }}
+          restore-keys: npm-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --include=optional
+
       # Layout + contrast on the REAL deployed site. This runs after promote,
       # not before, because preview *.vercel.app URLs sit behind the SSO
       # redirect these checks cannot get past (see the Deploy step above) —
@@ -205,7 +283,7 @@ jobs:
       # gate every PR, in `npm test`.
       #
       # Drives the runner's preinstalled Chrome over CDP with node's built-in
-      # WebSocket (node 24 via .nvmrc). No Playwright, nothing to install.
+      # WebSocket (node 24 via .nvmrc). The script imports playwright-core, hence the install.
       # 12, not 5, and the step name no longer lies: the matrix is 16 viewports
       # x 9 routes x 2 themes = 288 combinations, not "6 routes".
       #
