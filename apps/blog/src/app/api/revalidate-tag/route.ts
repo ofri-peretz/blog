@@ -15,12 +15,17 @@
 // Called by: footprint/scripts/datasync.sh (the `ofriperetz-datasync`
 // CLI) and — once wired — a Supabase DB webhook on row insert.
 
+import { createHash, timingSafeEqual } from "node:crypto";
+
 import { revalidateTag } from "next/cache";
 
 // "short-links" covers the /go/ short_links routing table (read via
 // getCachedShortLinks) — the publisher hits this route after its upsert so
 // new/repointed rows repoint /go/ links in seconds.
 const TAGS = ["ratchet", "github", "short-links"] as const;
+
+// Hashing first gives both sides one length, which timingSafeEqual requires.
+const sha256 = (value: string) => createHash("sha256").update(value).digest();
 
 export async function POST(request: Request): Promise<Response> {
   const secret = process.env.REVALIDATE_SECRET;
@@ -35,7 +40,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const auth = request.headers.get("authorization") ?? "";
   const provided = auth.replace(/^Bearer\s+/i, "");
-  if (provided !== secret) {
+  if (!timingSafeEqual(sha256(provided), sha256(secret))) {
     return Response.json({ ok: false, error: "unauthorized" }, { status: 401 });
   }
 
