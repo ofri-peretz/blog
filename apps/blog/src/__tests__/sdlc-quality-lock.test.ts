@@ -128,10 +128,10 @@ describe("stage 4 — a score, where present, is complete and above the floor", 
   // Drafts are included: a draft that carries a score must carry a valid one.
   const scored = all.filter((a) => a.data.quality);
 
-  it.each(
+  it.each<[string, (typeof scored)[number] | null]>(
     scored.length
-      ? scored.map((a) => [a.slug, a] as const)
-      : [["(none scored yet)", null] as const],
+      ? scored.map((a) => [a.slug, a])
+      : [["(none scored yet)", null]],
   )("%s", (_slug, article) => {
     if (!article) return; // corpus not yet ratcheted; the gate above is what binds
     const q = article.data.quality as Record<string, unknown>;

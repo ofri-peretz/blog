@@ -190,10 +190,10 @@ describe("stage 1 — an intent's status follows its article to dev.to", () => {
 });
 
 describe("stage 2 — every number in a spec carries its command", () => {
-  it.each(
+  it.each<[string, (typeof specs)[number] | null]>(
     specs.length
-      ? specs.map((s) => [s.name, s] as const)
-      : [["(no specs yet)", null] as const],
+      ? specs.map((s) => [s.name, s])
+      : [["(no specs yet)", null]],
   )("%s", (_name, spec) => {
     if (!spec) return;
     const d = spec.data as Record<string, unknown>;
