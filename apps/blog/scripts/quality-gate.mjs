@@ -20,7 +20,7 @@
  * Articles that may not be published: no `quality` block in frontmatter, and
  * not grandfathered in the pre-chain baseline.
  *
- * @param {{slug: string, frontmatter: Record<string, unknown>}[]} articles
+ * @param {{slug: string, frontmatter?: Record<string, unknown>}[]} articles
  * @param {Iterable<string>} grandfathered slugs from sdlc/baseline/unscored.json
  * @returns {string[]} offending slugs, empty when everything may ship
  */

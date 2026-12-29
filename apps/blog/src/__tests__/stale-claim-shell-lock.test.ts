@@ -8,7 +8,6 @@
  */
 import { describe, expect, it } from "vitest";
 
-// @ts-expect-error — a plain .mjs script, imported for its pure parser
 import { executable, parseClaims } from "../../../../scripts/sdlc/lib.mjs";
 
 describe("only a whole backtick span is a runnable command", () => {

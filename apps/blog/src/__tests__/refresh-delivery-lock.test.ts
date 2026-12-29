@@ -85,7 +85,7 @@ describe("every refresh workflow can actually deliver", () => {
     const onDisk = readdirSync(WF)
       .filter((f) => /-refresh\.ya?ml$/.test(f))
       .sort();
-    const covered = REFRESHERS.map(([f]) => f).sort();
+    const covered: string[] = REFRESHERS.map(([f]) => f).sort();
     expect(
       onDisk,
       `these refresh workflows are not covered by REFRESHERS, so nothing ` +
